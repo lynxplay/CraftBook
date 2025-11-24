@@ -141,7 +141,9 @@ public class CartStation extends CartBlockMechanism {
 
                 // recenter it
                 Location l = blocks.rail().getLocation().add(0.5, 0.5, 0.5);
-                cart.teleport(l, TeleportFlag.EntityState.RETAIN_VEHICLE, TeleportFlag.EntityState.RETAIN_PASSENGERS);
+                if (cart.getPassengers().isEmpty()) {
+                    cart.teleport(l, TeleportFlag.EntityState.RETAIN_VEHICLE, TeleportFlag.EntityState.RETAIN_PASSENGERS);
+                }
             }
             default -> {
             }
